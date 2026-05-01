@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANUPAM WORLD - Premium Sofa & Mattress</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="anupam.css">
+    <script defer src="anupam.js"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-top">
+                <div class="container">
+                    <div class="header-top-content">
+                        <div class="header-links">
+                            <a href="#" onclick="loadLoginPage()">👤 Login</a>
+                        </div>
+                        <div class="header-actions">
+                            <a href="#" onclick="loadSearchPage()">🔍</a>
+                            <a href="#" onclick="loadWishlistPage()">❤️ <span id="wishlist-counter">0</span></a>
+                            <a href="#" onclick="loadCartPage()">🛍️ <span id="cart-counter">0</span></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="main-header">
+                <div class="container">
+                    <div class="main-header-content">
+                        <div class="logo" onclick="goHome()">
+                            <strong>ANUPAM</strong>WORLD
+                        </div>
+                        <nav class="main-nav">
+                            <a href="#" onclick="loadProductPage('new')">New Collection</a>
+                            <a href="#" onclick="loadProductPage('mattress')">Mattress</a>
+                            <a href="#" onclick="loadProductPage('sofa')">Sofa</a>
+                            <a href="#" onclick="loadProductPage('blankets')">Blankets</a>
+                            <a href="#" onclick="loadProductPage('pillows')">Pillows & Cushions</a>
+                            <a href="#" onclick="loadProductPage('sale')" class="warehouse-sale">Warehouse Sale</a>
+                            <!-- Owner access button -->
+                            <a href="#" onclick="showOwnerPanel()" style="color: #ff6b35; font-weight: 600;">Owner Panel</a>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+            <!-- Hero Section -->
+            <section class="hero">
+                <div class="container">
+                    <div class="hero-content">
+                        <h1 id="heroTitle">Of Myths and Memories</h1>
+                        <p id="heroSubtitle">A piece of folklore reflecting emotion to do the talking.</p>
+                        <div class="hero-actions">
+                            <span style="color: rgba(255,255,255,0.8); margin-right: 20px;">Ready Rattan<br>to Ship Collection</span>
+                            <a href="#collections" class="btn-primary" onclick="scrollToSection('collections')">SHOP NOW</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-nav">
+                    <span id="slide-counter">01 —— 04</span>
+                    <div class="nav-arrows">
+                        <div class="nav-arrow" onclick="changeHero(-1)">‹</div>
+                        <div class="nav-arrow" onclick="changeHero(1)">›</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Collections Section -->
+            <section id="collections" class="collections">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Featured Collections</h2>
+                        <p>Discover our carefully curated collections of modern furniture and artisan pieces</p>
+                    </div>
+                    <div class="collections-grid">
+                        <div class="collection-card" onclick="loadProductPage('bedroom')">
+                            <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'><rect fill='%23f8f8f8' width='400' height='500'/><circle fill='%23e0e0e0' cx='200' cy='200' r='80'/><rect fill='%23d0d0d0' x='120' y='300' width='160' height='100' rx='10'/></svg>" alt="Bedroom Collection">
+                            <div class="collection-overlay">
+                                <div class="collection-badge">● Bedroom</div>
+                                <div>
+                                    <h3 class="collection-title">Bed Room</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="collection-card" onclick="loadProductPage('special')">
+                            <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'><rect fill='%23f5f5f5' width='400' height='500'/><rect fill='%23333' x='50' y='100' width='300' height='200' rx='5'/><rect fill='%23666' x='80' y='320' width='240' height='80' rx='3'/></svg>" alt="Special Collection">
+                            <div class="collection-overlay">
+                                <div class="collection-badge">● Latest Edition</div>
+                                <div>
+                                    <h3 class="collection-title">Special Collection</h3>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="collection-card" onclick="loadProductPage('living-room')">
+                            <img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 500'><rect fill='%23f9f9f9' width='400' height='500'/><rect fill='%23e8e8e8' x='50' y='150' width='300' height='120' rx='8'/><rect fill='%23ddd' x='100' y='290' width='200' height='60' rx='5'/></svg>" alt="Living Room">
+                            <div class="collection-overlay">
+                                <div class="collection-badge">● Living Room</div>
+                                <div>
+                                    <h3 class="collection-title">Living Room</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Features Section -->
+            <section class="features">
+                <div class="container">
+                    <div class="section-header">
+                        <h2>Why Choose Anupam World?</h2>
+                        <p>Experience luxury shopping with our premium services and quality guarantee</p>
+                    </div>
+                    <div class="features-grid">
+                        <div class="feature">
+                            <div class="feature-icon">🚚</div>
+                            <h3>Free Pan-India Shipping</h3>
+                            <p>Complimentary shipping across India on all orders. Fast and secure delivery to your doorstep.</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">🎨</div>
+                            <h3>Free Design Services</h3>
+                            <p>Expert interior design consultation to help you create the perfect space with our furniture.</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">⚡</div>
+                            <h3>Ready to Ship</h3>
+                            <p>Selected items available for immediate dispatch. Get your furniture faster than ever.</p>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">🏆</div>
+                            <h3>Artisan Quality</h3>
+                            <p>Handcrafted pieces by skilled artisans using premium materials and traditional techniques.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-section">
+                        <h3>ANUPAM WORLD</h3>
+                        <p style="color: #ccc; line-height: 1.6;">Luxury sofas and mattresses for the discerning homeowner. Quality craftsmanship meets contemporary design.</p>
+                    </div>
+                    <div class="footer-section">
+                    </div>
+                    <div class="footer-section">
+                        <h3>Shop</h3>
+                        <ul>
+                            <li><a href="#" onclick="loadProductPage('new')">New Arrivals</a></li>
+                            <li><a href="#" onclick="loadProductPage('bestsellers')">Best Sellers</a></li>
+                            <li><a href="#" onclick="scrollToSection('collections')">Collections</a></li>
+                            <li><a href="#" onclick="loadProductPage('sofa')">Sofa</a></li>
+                            <li><a href="#" onclick="loadProductPage('mattress')">Mattress</a></li>
+                            <li><a href="#" onclick="loadProductPage('pillows')">Pillows & Cushions</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-section">
+                        <h3>Support</h3>
+                        <ul>
+                            <li><a href="#" onclick="showContact()">Contact Us</a></li>
+                            <li><a href="#" onclick="showSizeGuide()">Size Guide</a></li>
+                            <li><a href="#" onclick="showFAQs()">FAQs</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; Anupam World. All rights reserved. | <a href="#" onclick="showPrivacy()">Privacy Policy</a> | <a href="#" onclick="showTerms()">Terms of Service</a></p>
+                </div>
+            </div>
+        </footer>
+
+        <!-- WhatsApp Button -->
+        <a href="https://wa.me/9372328479" class="whatsapp-btn" target="_blank">💬</a>
+        
+        <!-- Chat Widget -->
+        <div class="chat-widget">
+            We're offline<br>
+            <small style="color: #999;">Leave a message</small>
+        </div>
+    </div>
+</body>
+</html>
